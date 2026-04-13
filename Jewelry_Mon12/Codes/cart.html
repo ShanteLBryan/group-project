@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+<link rel="stylesheet" href="../style3.css">
+</head>
+
+<body>
+
+<h1>Your Cart</h1>
+
+<table border="1">
+<thead>
+<tr>
+<th>Name</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Subtotal</th>
+<th>Remove</th>
+</tr>
+</thead>
+
+<tbody id="cartTable"></tbody>
+</table>
+
+<h3>Total: $<span id="total">0</span></h3>
+<h3>Tax (15%): $<span id="tax">0</span></h3>
+<h2>Grand Total: $<span id="grandTotal">0</span></h2>
+
+<button onclick="clearCart()">Clear Cart</button>
+
+<button onclick="closeCart()">Close</button>
+
+<footer style="text-align:center; padding:20px; background:#fff; margin-top:30px;">
+    <p>© 2026 Radiance Gem | Shine with Every Piece </p>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

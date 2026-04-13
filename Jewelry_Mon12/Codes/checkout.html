@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+<link rel="stylesheet" href="../style3.css">
+</head>
+
+<body>
+
+    <h1>Checkout</h1>
+
+    
+    <h2>Shopping Cart Summary</h2>
+
+    <div id="checkoutCart"></div>
+
+    <hr>
+
+    <p><b>Subtotal:</b> $<span id="subtotal"></span></p>
+    <p><b>Tax (15%):</b> $<span id="tax"></span></p>
+    <p><b>Discount:</b> $<span id="discount"></span></p>
+    <p><b>Total:</b> $<span id="grandTotal"></span></p>
+
+    <hr>
+
+    <h2>Shipping Details</h2>
+
+    <form id="checkoutForm">
+
+        <label>Full Name:</label><br>
+        <input type="text" id="custName" required><br><br>
+
+        <label>Address:</label><br>
+        <textarea id="address" required></textarea><br><br>
+
+        <label>Amount Paid:</label><br>
+        <input type="number" id="amountPaid" required><br><br>
+
+        
+        <button type="button" onclick="checkout()">Confirm</button>
+        <button type="button" onclick="cancelCheckout()">Cancel</button>
+
+    </form>
+
+    
+    <script src="script.js"></script>
+
+
+<footer style="text-align:center; padding:20px; background:#fff; margin-top:30px;">
+    <p>© 2026 Radiance Gem | Shine with Every Piece </p>
+</footer>
+
+</body>
+</html>

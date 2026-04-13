@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiance Gem | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #81D8D0;
+            --accent: #d4af37;
+            --dark: #222;
+            --light: #f9f9f9;
+            --white: #ffffff;
+            --gray-light: #f0f0f0;
+            --shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        header {
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        nav a::after {
+            content: "";
+            width: 0%;
+            height: 2px;
+            background: var(--accent);
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero-banner {
+            text-align: center;
+            padding: 55px 20px 45px;
+            background: linear-gradient(to right, #81D8D0, #ffffff);
+        }
+
+        .hero-banner h2 {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .hero-banner p {
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            transition: background 0.25s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #b8962e;
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        input[type="text"] {
+            font-family: 'Poppins', sans-serif;
+            padding: 12px 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border 0.25s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        /*Dashboard*/
+
+        .dashboard-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 30px 20px;
+        }
+
+        /* overview cards */
+        .stats-row {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 28px 36px;
+            min-width: 200px;
+            flex: 1 1 200px;
+            max-width: 280px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 3px solid var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .stat-card .stat-number {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .panel {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .panel h3 {
+            font-size: 1.3rem;
+            margin-bottom: 22px;
+            color: var(--dark);
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+        }
+
+        /* bar chart */
+        .chart-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .chart-box {
+            flex: 1 1 380px;
+            max-width: 520px;
+        }
+
+        .chart-box h4 {
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 28px;
+            height: 220px;
+            border-left: 2px solid #ddd;
+            border-bottom: 2px solid #ddd;
+            padding: 0 20px 0 10px;
+        }
+
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bar {
+            width: 54px;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: height 0.6s ease;
+            min-height: 4px;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--dark);
+        }
+
+        .bar-label {
+            margin-top: 8px;
+            font-size: 0.82rem;
+            color: #666;
+            text-align: center;
+            max-width: 72px;
+        }
+
+        .bar.clr-male    { background: linear-gradient(180deg, #64B5F6, #1976D2); }
+        .bar.clr-female  { background: linear-gradient(180deg, #F48FB1, #C2185B); }
+        .bar.clr-other   { background: linear-gradient(180deg, #CE93D8, #7B1FA2); }
+        .bar.clr-age1    { background: linear-gradient(180deg, #81D8D0, #009688); }
+        .bar.clr-age2    { background: linear-gradient(180deg, #FFD54F, #F9A825); }
+        .bar.clr-age3    { background: linear-gradient(180deg, #FFB74D, #E65100); }
+        .bar.clr-age4    { background: linear-gradient(180deg, #EF5350, #B71C1C); }
+
+        .chart-legend {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .search-row input {
+            flex: 1 1 260px;
+            max-width: 400px;
+        }
+
+        .btn-teal {
+            background: var(--primary);
+        }
+
+        .btn-teal:hover {
+            background: #5fc9c0;
+        }
+
+        .btn-gray {
+            background: #888;
+        }
+
+        .btn-gray:hover {
+            background: #666;
+        }
+
+        .invoice-list {
+            max-height: 420px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .invoice-card {
+            background: var(--light);
+            border-left: 5px solid var(--accent);
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            cursor: default;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .invoice-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+        }
+
+        .invoice-card p {
+            margin: 3px 0;
+            font-size: 0.88rem;
+            color: #444;
+        }
+
+        .invoice-card .inv-number {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .invoice-card .inv-total {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state p {
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+
+            nav {
+                margin-top: 10px;
+            }
+
+            nav a {
+                margin: 0 12px;
+            }
+
+            .hero-banner {
+                padding: 35px 16px 30px;
+            }
+
+            .hero-banner h2 {
+                font-size: 1.6rem;
+            }
+
+            .dashboard-wrapper {
+                padding: 20px 12px 10px;
+            }
+
+            .stat-card {
+                min-width: 130px;
+                padding: 18px 14px;
+            }
+
+            .stat-card .stat-number {
+                font-size: 1.6rem;
+            }
+
+            .panel {
+                padding: 20px 16px;
+            }
+
+            .bar-chart {
+                height: 160px;
+                gap: 14px;
+            }
+
+            .bar {
+                width: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Radiance Gem</h1>
+    <nav>
+        <a href="index.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<section class="hero-banner">
+    <h2>Admin Dashboard</h2>
+    <p>User frequency analytics &amp; invoice management</p>
+</section>
+
+<div class="dashboard-wrapper">
+
+    <div class="stats-row" id="statsRow">
+        <div class="stat-card">
+            <div class="stat-number" id="statTotalUsers">0</div>
+            <div class="stat-label">Registered Users</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="statTotalInvoices">0</div>
+            <div class="stat-label">Total Invoices</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="statRevenue">$0</div>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+    </div>
+
+    <!--Sect 6a: ShowUserFrequency() -->
+    <!--
+        6. Additional Functionality
+        a) ShowUserFrequency() – Show's user frequency based on Gender and Age Group:
+           - show how many registered users fall under specific gender categories (e.g. Male, Female, Other)
+           - show how many registered users fall under different age groups (e.g., 18-25, 26-35, 36-50, 50+).
+           - Display this data on a dashboard or a separate page.
+    -->
+    <div class="panel" id="frequencyPanel">
+        <h3>User Frequency — Gender &amp; Age Group</h3>
+
+        <div class="chart-container" id="chartsContainer">
+
+            <div class="chart-box">
+                <h4>Gender Distribution</h4>
+                <div class="bar-chart" id="genderChart"></div>
+                <div class="chart-legend" id="genderLegend"></div>
+            </div>
+
+
+            <div class="chart-box">
+                <h4>Age Group Distribution</h4>
+                <div class="bar-chart" id="ageChart"></div>
+                <div class="chart-legend" id="ageLegend"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sect 6b: ShowInvoices() -->
+    <!--
+        6. Additional Functionality
+        b) ShowInvoices() – displays all invoices and allow the visitor to search
+           for any of the invoices (using trn) stored in AllInvoices from localStorage
+           using console.log().
+    -->
+    <div class="panel" id="invoicesPanel">
+        <h3>All Invoices — Search &amp; Browse</h3>
+
+        <div class="search-row">
+            <input type="text" id="searchTrnInput" placeholder="Search by TRN (e.g. 123-456-789)">
+            <button class="btn-teal" id="searchBtn">Search</button>
+            <button class="btn-gray" id="refreshBtn">Show All</button>
+        </div>
+
+        <div id="invoiceListContainer" class="invoice-list">
+            <div class="empty-state">
+                <p>Loading invoices...</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Radiance Gem | Shine with Every Piece</p>
+</footer>
+
+<!-- js cause i wasnt sure if i was to make a new file for it or what -->
+<script>
+/* Quest 6 –Admin Dashboard
+
+    6.a  ShowUserFrequency()
+         - Builds bar charts showing registered-user counts by Gender
+           (Male, Female, Other) and by Age Group (18-25, 26-35, 36-50, 50+).
+         - Reads from localStorage key "RegistrationData".
+
+    6.b  ShowInvoices()
+         - Displays ALL invoices from localStorage key "AllInvoices".
+         - Allows searching/filtering by TRN.
+         - Also outputs results to console.log() as required.
+
+    */
+
+
+ // calc age from dob
+
+ function calculateAge(dob) {
+    // dob can be in dif forms; try to parse
+    const birthDate = new Date(dob);
+    if (isNaN(birthDate)) return null;
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+    return age;
+}
+
+
+//age grp label
+
+function getAgeGroup(age) {
+    if (age >= 18 && age <= 25) return "18-25";
+    if (age >= 26 && age <= 35) return "26-35";
+    if (age >= 36 && age <= 50) return "36-50";
+    if (age > 50) return "50+";
+    return "Under 18";
+}
+
+
+//esc to svoid injection when rendering
+
+function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+
+//ShowUserFrequency()
+
+function ShowUserFrequency() {
+    // Retrieve all registered users from localStorage
+    const registrationData = JSON.parse(localStorage.getItem("RegistrationData")) || [];
+
+    //Gender frequency 
+    const genderCounts = { "Male": 0, "Female": 0, "Other": 0 };
+    //Age-group frequency 
+    const ageGroupCounts = { "18-25": 0, "26-35": 0, "36-50": 0, "50+": 0 };
+
+    registrationData.forEach(user => {
+        // Gender
+        const gender = (user.gender || "").trim();
+        if (gender === "Male" || gender === "male") genderCounts["Male"]++;
+        else if (gender === "Female" || gender === "female") genderCounts["Female"]++;
+        else genderCounts["Other"]++;
+
+        // Age group — lfookfor dob / dateOfBirth / dob field
+        const dob = user.dob || user.dateOfBirth || user.DOB || "";
+        const age = calculateAge(dob);
+        if (age !== null) {
+            const group = getAgeGroup(age);
+            if (ageGroupCounts.hasOwnProperty(group)) {
+                ageGroupCounts[group]++;
+            }
+        }
+    });
+
+    // Log to console
+    console.log("=== ShowUserFrequency() ===");
+    console.log("Gender Frequency:", genderCounts);
+    console.log("Age Group Frequency:", ageGroupCounts);
+
+    // Render gender bar chart
+    renderBarChart("genderChart", "genderLegend", [
+        { label: "Male",   count: genderCounts["Male"],   colorClass: "clr-male"   },
+        { label: "Female", count: genderCounts["Female"], colorClass: "clr-female" },
+        { label: "Other",  count: genderCounts["Other"],  colorClass: "clr-other"  }
+    ]);
+
+    // Render age-group bar chart 
+    renderBarChart("ageChart", "ageLegend", [
+        { label: "18-25", count: ageGroupCounts["18-25"], colorClass: "clr-age1" },
+        { label: "26-35", count: ageGroupCounts["26-35"], colorClass: "clr-age2" },
+        { label: "36-50", count: ageGroupCounts["36-50"], colorClass: "clr-age3" },
+        { label: "50+",   count: ageGroupCounts["50+"],   colorClass: "clr-age4" }
+    ]);
+
+    // Update stat cards
+    document.getElementById("statTotalUsers").textContent = registrationData.length;
+}
+
+
+
+
+function renderBarChart(chartId, legendId, data) {
+    const chartEl  = document.getElementById(chartId);
+    const legendEl = document.getElementById(legendId);
+    if (!chartEl) return;
+
+    const maxCount = Math.max(...data.map(d => d.count), 1); // avoid div-by-zero
+    const maxBarHeight = 180; // px
+
+    let barsHtml = "";
+    let legendHtml = "";
+
+    data.forEach(item => {
+        const barHeight = Math.max((item.count / maxCount) * maxBarHeight, 4);
+        barsHtml += `
+            <div class="bar-group">
+                <div class="bar ${item.colorClass}" style="height:${barHeight}px;">
+                    <span class="bar-value">${item.count}</span>
+                </div>
+                <span class="bar-label">${escapeHtml(item.label)}</span>
+            </div>
+        `;
+
+        // colour lookup
+        const swatchColors = {
+            "clr-male":   "#1976D2",
+            "clr-female": "#C2185B",
+            "clr-other":  "#7B1FA2",
+            "clr-age1":   "#009688",
+            "clr-age2":   "#F9A825",
+            "clr-age3":   "#E65100",
+            "clr-age4":   "#B71C1C"
+        };
+        const swatchBg = swatchColors[item.colorClass] || "#999";
+        legendHtml += `
+            <div class="legend-item">
+                <span class="legend-swatch" style="background:${swatchBg};"></span>
+                ${escapeHtml(item.label)} (${item.count})
+            </div>
+        `;
+    });
+
+    chartEl.innerHTML = barsHtml;
+    if (legendEl) legendEl.innerHTML = legendHtml;
+}
+
+
+//  6.b — ShowInvoices()
+//  Displays all invoices stored in AllInvoices from
+//  localStorage. Allows filtering/searching by TRN.
+//  Also logs results via console.log().
+
+function ShowInvoices(filterTRN) {
+    // Retrieve all invoices from localStorage key "AllInvoices"
+    const allInvoices = JSON.parse(localStorage.getItem("AllInvoices")) || [];
+    const container = document.getElementById("invoiceListContainer");
+    if (!container) return;
+
+    let displayInvoices = allInvoices;
+
+    // If a TRN filter
+    if (filterTRN && filterTRN.trim() !== "") {
+        const searchTerm = filterTRN.trim().toLowerCase();
+        displayInvoices = allInvoices.filter(inv =>
+            inv.trn && inv.trn.toLowerCase().includes(searchTerm)
+        );
+    }
+
+    // Log to console
+    console.log("=== ShowInvoices() ===");
+    console.log("Filter TRN:", filterTRN || "(none — showing all)");
+    console.log("Total invoices in system:", allInvoices.length);
+    console.log("Matching invoices:", displayInvoices.length);
+    displayInvoices.forEach((inv, i) => {
+        console.log(`Invoice ${i + 1}:`, inv);
+    });
+
+    // Update stat cards
+    document.getElementById("statTotalInvoices").textContent = allInvoices.length;
+    const totalRevenue = allInvoices.reduce((sum, inv) => sum + (parseFloat(inv.total) || 0), 0);
+    document.getElementById("statRevenue").textContent = "$" + totalRevenue.toFixed(2);
+
+    // Empty state
+    if (displayInvoices.length === 0) {
+        const msg = filterTRN && filterTRN.trim() !== ""
+            ? `No invoices found for TRN: <strong>${escapeHtml(filterTRN)}</strong>`
+            : "No invoices in the system yet. Complete a checkout to generate invoices.";
+        container.innerHTML = `<div class="empty-state"><p>${msg}</p></div>`;
+        return;
+    }
+
+    // invoice cards
+    let html = "";
+    displayInvoices.forEach(inv => {
+        const itemCount = inv.items ? inv.items.length : 0;
+        html += `
+            <div class="invoice-card">
+                <p>
+                    <span class="inv-number">${escapeHtml(inv.invoiceNumber)}</span>
+                    &nbsp;|&nbsp; ${escapeHtml(inv.date)}
+                </p>
+                <p>
+                    TRN: ${escapeHtml(inv.trn)}
+                    &nbsp;|&nbsp; Items: ${itemCount}
+                    &nbsp;|&nbsp; <span class="inv-total">Total: $${(parseFloat(inv.total) || 0).toFixed(2)}</span>
+                </p>
+                <p>Ship to: ${escapeHtml(inv.shippingName || "N/A")} — ${escapeHtml(inv.shippingAddress || "N/A")}</p>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+
+
+window.addEventListener("DOMContentLoaded", function () {
+
+    ShowUserFrequency();
+    ShowInvoices();
+
+    //Search button
+    const searchBtn = document.getElementById("searchBtn");
+    const searchInput = document.getElementById("searchTrnInput");
+
+    if (searchBtn) {
+        searchBtn.addEventListener("click", function () {
+            const trn = searchInput ? searchInput.value : "";
+            ShowInvoices(trn);
+        });
+    }
+
+    // Refresh button
+    const refreshBtn = document.getElementById("refreshBtn");
+    if (refreshBtn) {
+        refreshBtn.addEventListener("click", function () {
+            if (searchInput) searchInput.value = "";
+            ShowInvoices();
+        });
+    }
+
+    // allow pressing enter
+    if (searchInput) {
+        searchInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                ShowInvoices(searchInput.value);
+            }
+        });
+    }
+
+    //for storage changes from other tabs (e.g. new invoice)
+    window.addEventListener("storage", function (e) {
+        if (e.key === "RegistrationData") {
+            ShowUserFrequency();
+        }
+        if (e.key === "AllInvoices") {
+            ShowInvoices(searchInput ? searchInput.value : "");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
